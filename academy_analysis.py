@@ -1,4 +1,4 @@
-### Libraries ###
+### Libraries/Packages ###
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -7,7 +7,8 @@ from sklearn.preprocessing import MinMaxScaler
 from sklearn.decomposition import PCA
 from sklearn.cluster import KMeans
 
-### Functions ###
+
+### Functions/Methods ###
 def load_data(file_path):
     try:
         df = pd.read_csv(file_path, delimiter=';')
@@ -26,6 +27,7 @@ def load_data(file_path):
         print(f"Error loading the dataset: {e}")
         return None
 
+
 def data_cleaning(df):
     numeric_cols = df.select_dtypes(include=np.number).columns
     df[numeric_cols] = df[numeric_cols].fillna(df[numeric_cols].median())
@@ -42,6 +44,7 @@ def data_cleaning(df):
     
     return df
 
+
 def normalize_data(df):
     scaler = MinMaxScaler()
     
@@ -52,6 +55,7 @@ def normalize_data(df):
     df[numerical_cols] = scaler.fit_transform(df[numerical_cols])
     
     return df
+
 
 def weights(df):
     position_weights = {
@@ -78,6 +82,7 @@ def weights(df):
     df['player_score'] = df.apply(calculate_score, axis=1)
     return df
 
+
 def apply_pca(df):
     features = ['top speed', 'distance coverage', '% passing', '% dribbling', '% tackling', 'heart_rate', 
                 'missed_days', 'minutes', 'goals', 'assists']
@@ -88,18 +93,20 @@ def apply_pca(df):
     df[['pca1', 'pca2']] = pca.fit_transform(df[features])
     
     return df
-    
+
+
 def cluster_players(df):
     kmeans = KMeans(n_clusters=3, random_state=42)
     df['cluster'] = kmeans.fit_predict(df[['pca1', 'pca2']])
     
     return df
 
+
 def visualize_clusters(df):
     sns.scatterplot(x='pca1', y='pca2', hue='cluster', data=df, palette='viridis')
     plt.title('Player Clusters')
     plt.show()
-    
+
 
 def visualize_score(df):
     df = df.sort_values(by='player_score', ascending=False)
@@ -107,6 +114,7 @@ def visualize_score(df):
     plt.xticks(rotation=90)
     plt.title('Player Score by Position')
     plt.show()
+
 
 ### Core ###
 def main():

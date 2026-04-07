@@ -1,0 +1,87 @@
+### Libraries ###
+import math
+
+
+### Constants ###
+ROMAN_VALUES = {
+    "I": 1, "V": 5, "X": 10, "L": 50,
+    "C": 100, "D": 500, "M": 1000,
+}
+
+
+### Functions/Methods ###
+def get_operation(): # For the way of convertion.
+    while True:
+        try:
+            print("[SYSTEM] 1: Integer to Roman - 2: Roman to Integer")
+            operation = int(input("[INPUT] Selection: "))
+            if operation in [1, 2]:
+                return operation
+            else:
+                print("[ERROR] Invalid input - enter 1 or 2.")
+        except ValueError:
+            print("[ERROR] Invalid value input - enter a number 1 or 2.")
+
+
+def get_num(operation):
+    if operation == 1: # Integer to Roman.
+        while True:
+            try:
+                input_num = int(input("[INPUT] Enter your interger (1-3999): "))
+                if 1 <= input_num <= 3999:
+                    return input_num
+                else:
+                    print("[ERROR] Invalid input - the number must be between 1 and 3999.")
+            except ValueError:
+                print("[ERROR] Invalid value input - enter a valid integer.")
+    else: # Roman to Integer - will be 2.
+        while True:
+            try:
+                input_num = input("[INPUT] Enter your Roman numeral: ")
+                if all(char in ROMAN_VALUES for char in input_num):
+                    return input_num
+                else:
+                    print("[ERROR] Invalid input - enter a valid Roman numeral.")
+            except ValueError:
+                print("[ERROR] Invalid value input - enter a valid Roman numeral.")
+
+def int_to_roman_conv(num):
+    pass
+
+
+def roman_to_int_conv(num):
+    pass
+
+
+### Core ###
+def main():
+    operation = get_operation()
+    num = get_num(operation)
+    
+    # TESTING #
+    #mynumInt = 123
+    #mynumRom = "XXI"
+    
+    if operation == 1:
+        roman_numeral = int_to_roman_conv(num)
+        print(f"[OUTPUT] The Roman numeral for {num} is {roman_numeral}")
+    else:
+        interger_value = roman_to_int_conv(num)
+        print(f"[OUTPUT] The interger value for {num} is {interger_value}")
+
+
+### Execute the Program ###
+if __name__ == "__main__":
+    main()
+
+
+""" Notes
+• Roman numerals are represented by diffrent symbols: I (1), V(5), X(10), L(50), C(100), D(500) and M(1000) - Additive principle.
+• Symbols are placed from left to right based on the value, when a symbol of smaller value is placed before one of greater valie, 
+the smaller value is subtracted from the greater one - Subtractive principle (e.g. IV = 4 or IX = 9).
+• The same symbol cannot be used moree than three times in a row.
+• The symbols V, L and D cannot be repeated.
+• We can't have more than one smaller value before a greater value (e.g. IIX is not valid for 8, but VIII is).
+• Numbers like XIVI are not valid.
+• MMMCMXCIX (3999) is the largest number that can be created from the Roman numerals.
+"""
