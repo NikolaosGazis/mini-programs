@@ -4,8 +4,13 @@ import math
 
 ### Constants ###
 ROMAN_VALUES = {
-    "I": 1, "V": 5, "X": 10, "L": 50,
-    "C": 100, "D": 500, "M": 1000,
+    "I": 1,
+    "V": 5, 
+    "X": 10, 
+    "L": 50,
+    "C": 100, 
+    "D": 500, 
+    "M": 1000,
 }
 
 
@@ -46,7 +51,28 @@ def get_num(operation):
                 print("[ERROR] Invalid value input - enter a valid Roman numeral.")
 
 def int_to_roman_conv(num):
-    pass
+    romans_dict = {v: k for k, v in ROMAN_VALUES.items() }
+    div = 1
+    while num >= div:
+        div *= 10
+    
+    div /= 10
+    
+    roman_numeral = ""
+    while num:
+        last_digit = int(num / div)
+        if last_digit <= 3:
+            roman_numeral += romans_dict[div] * last_digit
+        elif last_digit == 4:
+            roman_numeral += romans_dict[div] + romans_dict[div * 5]
+        elif 5 <= last_digit <= 8:
+            roman_numeral += romans_dict[div * 5] + romans_dict[div] * (last_digit - 5 )
+        elif last_digit == 9:
+            roman_numeral += romans_dict[div] + romans_dict[div * 10]
+        num -= last_digit * div
+        div /= 10
+    
+    return roman_numeral
 
 
 def roman_to_int_conv(num):
