@@ -39,7 +39,7 @@ def get_num(operation):
                     print("[ERROR] Invalid input - the number must be between 1 and 3999.")
             except ValueError:
                 print("[ERROR] Invalid value input - enter a valid integer.")
-    else: # Roman to Integer - will be 2.
+    else: # Roman to Integer - will be 2 - Needs to check for invalid sequences.
         while True:
             try:
                 input_num = input("[INPUT] Enter your Roman numeral: ")
@@ -51,12 +51,8 @@ def get_num(operation):
                 print("[ERROR] Invalid value input - enter a valid Roman numeral.")
 
 def int_to_roman_conv(num):
-    romans_dict = {v: k for k, v in ROMAN_VALUES.items() }
-    div = 1
-    while num >= div:
-        div *= 10
-    
-    div /= 10
+    romans_dict = {v: k for k, v in ROMAN_VALUES.items() } # Reversing the dictionary.
+    div = 10 ** math.floor(math.log10(num))
     
     roman_numeral = ""
     while num:
@@ -76,7 +72,16 @@ def int_to_roman_conv(num):
 
 
 def roman_to_int_conv(num):
-    pass
+    result = 0
+    for i in range(len(num)):
+        current_value = ROMAN_VALUES[num[i]]
+        next_value = ROMAN_VALUES[num[i + 1]] if i + 1 < len(num) else 0
+        if current_value < next_value:
+            result -= current_value
+        else:
+            result += current_value
+    
+    return result
 
 
 ### Core ###
@@ -84,16 +89,12 @@ def main():
     operation = get_operation()
     num = get_num(operation)
     
-    # TESTING #
-    #mynumInt = 123
-    #mynumRom = "XXI"
-    
     if operation == 1:
         roman_numeral = int_to_roman_conv(num)
         print(f"[OUTPUT] The Roman numeral for {num} is {roman_numeral}")
     else:
-        interger_value = roman_to_int_conv(num)
-        print(f"[OUTPUT] The interger value for {num} is {interger_value}")
+        integer_value = roman_to_int_conv(num)
+        print(f"[OUTPUT] The interger value for {num} is {integer_value}")
 
 
 ### Execute the Program ###
