@@ -2,12 +2,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+
 // Constants //
 #define CLEAR_BUFFER while (getchar() != '\n');
 #define BOARD_SIZE 15
 #define CHAIN 5
 #define PLAYER 'X'
 #define COMPUTER 'O'
+
 
 // Function Declaration //
 void init_board(char board[BOARD_SIZE][BOARD_SIZE], int size);
@@ -20,6 +22,7 @@ int winner(char board[BOARD_SIZE][BOARD_SIZE], int size, int turn, int *result);
 void player(char board[BOARD_SIZE][BOARD_SIZE], int size, int *row, int *col);
 void computer(char board[BOARD_SIZE][BOARD_SIZE], int size, int *row, int *col);
 int play_again();
+
 
 // Core //
 int main(int agrc, char * argv[]) {
@@ -71,6 +74,7 @@ void init_board(char board[BOARD_SIZE][BOARD_SIZE], int size) {
     }
 }
 
+
 void print_board(char board[BOARD_SIZE][BOARD_SIZE], int size) {
     int i,j;
 
@@ -88,6 +92,7 @@ void print_board(char board[BOARD_SIZE][BOARD_SIZE], int size) {
     printf("----------------------------------------------------------------\n");
 }
 
+
 void print_stats(int player_wins, int draws, int computer_wins) {
     printf("Current Sessions results!\n");
     printf("-------------------------\n");
@@ -99,11 +104,13 @@ void print_stats(int player_wins, int draws, int computer_wins) {
     printf("-------------------------\n");
 }
 
+
 void update_stats(int result, int *player_wins, int *draws, int *computer_wins) {
     if (result== 1) { *player_wins += 1; }
     else if (result == 2) { *computer_wins += 1; }
     else if (result == -1) { *draws += 1; }
 }
+
 
 void print_result(int result) {    
     if (result == 1) { printf("[SYSTEM] Congratulations! You win!\n"); }
@@ -111,10 +118,12 @@ void print_result(int result) {
     else if (result == -1) { printf("[SYSTEM] No winner. Its a draw!\n"); }
 }
 
+
 int next_turn(int turn) {
     turn = turn % 2;
     return turn;
 }
+
 
 int winner(char board[BOARD_SIZE][BOARD_SIZE], int size, int turn, int *result) {
     int con_row, con_col, i, j, found;
@@ -191,8 +200,8 @@ int winner(char board[BOARD_SIZE][BOARD_SIZE], int size, int turn, int *result) 
     return *result;
 }
 
-void player(char board[BOARD_SIZE][BOARD_SIZE], int size, int *row, int *col)
-{
+
+void player(char board[BOARD_SIZE][BOARD_SIZE], int size, int *row, int *col) {
     int fun_row, fun_col;
 
     do {

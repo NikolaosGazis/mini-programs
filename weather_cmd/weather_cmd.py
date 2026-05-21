@@ -1,11 +1,15 @@
 ### Libraries/Packages ###
+import os
 import argparse
 import requests
+from dotenv import load_dotenv
+
+load_dotenv("key.env") # Enviroment variable for the API key.
 
 
 ### Functions/Methods ###
 def get_weather(city):
-    KEY = "5b8d569906f1185787491cc0ff779796"
+    KEY = os.getenv("WEATHER_API_KEY")
     URL = f"http://api.openweathermap.org/data/2.5/weather?q={city}&appid={KEY}&units=metric"
     
     try:
@@ -41,5 +45,4 @@ if __name__ == "__main__":
 ~ Notes ~
 • API Key is generated from OpenWeatherMap.
 • Input the City's name through the cmd along with running the script [no autorunning].
-• 
 """
