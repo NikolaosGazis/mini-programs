@@ -1,9 +1,6 @@
-### Libraries ###
-import math
-
-
 ### Constants ###
-ROMAN_VALUES = {
+## Roman numeral values as individual symbols ##
+ROMAN_VALUES = { 
     "I": 1,
     "V": 5, 
     "X": 10, 
@@ -13,61 +10,59 @@ ROMAN_VALUES = {
     "M": 1000,
 }
 
+## Sorted from the largest to the smallest, subtractive pairs included (CM, CD, XC etc.) ##
+ROMAN_TABLE = [
+    (1000, "M"), (900, "CM"), (500, "D"), (400, "CD"),
+    (100, "C"), (90, "XC"), (50, "L"), (40, "XL"),
+    (10, "X"), (9, "IX"), (5, "V"), (4, "IV"),
+    (1, "I"),
+]
+
+MIN_VALUE = 1
+MAX_VALUE = 3999 # Anything above this is not representable in Roman numerals.
+
 
 ### Functions/Methods ###
-def get_operation(): # For the way of convertion.
+def get_operation(): # For the way of conversion.
     while True:
         try:
             print("[SYSTEM] 1: Integer to Roman - 2: Roman to Integer")
-            operation = int(input("[INPUT] Selection: "))
+            operation = int(input("[INPUT] Your selection: "))
             if operation in [1, 2]:
                 return operation
             else:
-                print("[ERROR] Invalid input - enter 1 or 2.")
+                print("[ERROR] Invalid user input - enter 1 or 2.")
         except ValueError:
             print("[ERROR] Invalid value input - enter a number 1 or 2.")
 
 
-def get_num(operation):
-    if operation == 1: # Integer to Roman.
-        while True:
-            try:
-                input_num = int(input("[INPUT] Enter your interger (1-3999): "))
-                if 1 <= input_num <= 3999:
-                    return input_num
-                else:
-                    print("[ERROR] Invalid input - the number must be between 1 and 3999.")
-            except ValueError:
-                print("[ERROR] Invalid value input - enter a valid integer.")
-    else: # Roman to Integer - will be 2 - Needs to check for invalid sequences.
-        while True:
-            try:
-                input_num = input("[INPUT] Enter your Roman numeral: ")
-                if all(char in ROMAN_VALUES for char in input_num):
-                    return input_num
-                else:
-                    print("[ERROR] Invalid input - enter a valid Roman numeral.")
-            except ValueError:
-                print("[ERROR] Invalid value input - enter a valid Roman numeral.")
+def get_int(): # Integer to Roman.
+    while True:
+        try:
+            input_num = int(input(f"[INPUT] Enter your integer {MIN_VALUE}-{MAX_VALUE}: "))
+            if MIN_VALUE <= input_num <= MAX_VALUE:
+                return input_num
+            else:
+                print(f"[ERROR] Invalid user input - the number must be between {MIN_VALUE} and {MAX_VALUE}.")
+        except ValueError:
+            print("[ERROR] Invalid value input - enter a valid integer.")
+
+
+def get_roman(): # Roman to Integer.
+    while True:
+        input_numeral = input("[INPUT] Enter your Roman numeral: ").strip().upper()
+        if is_valid_roman(input_numeral):
+            return input_numeral
+        else:
+            print("[ERROR] Invalid input - enter a valid Roman numeral (I, V, X, L, C, D, M).")
+
 
 def int_to_roman_conv(num):
-    romans_dict = {v: k for k, v in ROMAN_VALUES.items() } # Reversing the dictionary.
-    div = 10 ** math.floor(math.log10(num))
-    
     roman_numeral = ""
-    while num:
-        last_digit = int(num / div)
-        if last_digit <= 3:
-            roman_numeral += romans_dict[div] * last_digit
-        elif last_digit == 4:
-            roman_numeral += romans_dict[div] + romans_dict[div * 5]
-        elif 5 <= last_digit <= 8:
-            roman_numeral += romans_dict[div * 5] + romans_dict[div] * (last_digit - 5 )
-        elif last_digit == 9:
-            roman_numeral += romans_dict[div] + romans_dict[div * 10]
-        num -= last_digit * div
-        div /= 10
-    
+    for value, symbol in ROMAN_TABLE:
+        count, num = divmod(num, value)
+        roman_numeral += symbol * count
+
     return roman_numeral
 
 
@@ -84,17 +79,31 @@ def roman_to_int_conv(num):
     return result
 
 
+def is_valid_roman(numeral): # Check if the Roman numeral has canonical spelling.
+    if not numeral:
+        return False
+    if not all(char in ROMAN_VALUES for char in numeral):
+        return False
+
+    value = roman_to_int_conv(numeral)
+    if not MIN_VALUE <= value <= MAX_VALUE:
+        return False
+
+    return int_to_roman_conv(value) == numeral # Rejects IIII, IIX, VV, XIVI etc.
+
+
 ### Core ###
 def main():
     operation = get_operation()
-    num = get_num(operation)
     
     if operation == 1:
+        num = get_int()
         roman_numeral = int_to_roman_conv(num)
         print(f"[OUTPUT] The Roman numeral for {num} is {roman_numeral}")
     else:
-        integer_value = roman_to_int_conv(num)
-        print(f"[OUTPUT] The interger value for {num} is {integer_value}")
+        numeral = get_roman()
+        integer_value = roman_to_int_conv(numeral)
+        print(f"[OUTPUT] The integer value for {numeral} is {integer_value}")
 
 
 ### Execute the Program ###
@@ -103,10 +112,10 @@ if __name__ == "__main__":
 
 
 """ Notes
-• Roman numerals are represented by diffrent symbols: I (1), V(5), X(10), L(50), C(100), D(500) and M(1000) - Additive principle.
-• Symbols are placed from left to right based on the value, when a symbol of smaller value is placed before one of greater valie, 
+• Roman numerals are represented by different symbols: I (1), V(5), X(10), L(50), C(100), D(500) and M(1000) - Additive principle.
+• Symbols are placed from left to right based on the value, when a symbol of smaller value is placed before one of greater value, 
 the smaller value is subtracted from the greater one - Subtractive principle (e.g. IV = 4 or IX = 9).
-• The same symbol cannot be used moree than three times in a row.
+• The same symbol cannot be used more than three times in a row.
 • The symbols V, L and D cannot be repeated.
 • We can't have more than one smaller value before a greater value (e.g. IIX is not valid for 8, but VIII is).
 • Numbers like XIVI are not valid.
