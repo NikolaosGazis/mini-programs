@@ -4,7 +4,7 @@ import argparse
 import requests
 from dotenv import load_dotenv
 
-load_dotenv("key.env") # Enviroment variable for the API key.
+load_dotenv("key.env") # Environment variable for the API key.
 
 
 ### Functions/Methods ###

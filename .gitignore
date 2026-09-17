@@ -1,2 +1,8 @@
 *.env
 __pycache__/
+*-temp.*
+*_temp.*
+*-copy.*
+*_copy.*
+*.tmp
+*.bak
