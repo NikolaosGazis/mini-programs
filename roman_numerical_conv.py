@@ -111,7 +111,8 @@ if __name__ == "__main__":
     main()
 
 
-""" Notes
+""" 
+~ Notes ~
 • Roman numerals are represented by different symbols: I (1), V(5), X(10), L(50), C(100), D(500) and M(1000) - Additive principle.
 • Symbols are placed from left to right based on the value, when a symbol of smaller value is placed before one of greater value, 
 the smaller value is subtracted from the greater one - Subtractive principle (e.g. IV = 4 or IX = 9).

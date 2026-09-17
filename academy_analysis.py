@@ -130,6 +130,12 @@ def main():
         visualize_clusters(data)
         visualize_score(data)
 
+
 ### Execute the program ###
 if __name__ == "__main__":
     main()
+
+
+"""
+~ Notes ~
+"""

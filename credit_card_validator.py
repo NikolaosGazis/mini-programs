@@ -60,8 +60,9 @@ if __name__ == "__main__":
     main()
 
 
-""" Notes
-- To validate if a Credit Card number is valid, the following requirements must be met:
+""" 
+~ Notes ~
+• To validate if a Credit Card number is valid, the following requirements must be met:
 • Add all odd-place digits from right to left.
 • Double every second digit from right to left, then sum the numbers.
 • If the summed number is divided by 10, then the Card is valid.
