@@ -1,2 +1,15 @@
 *.env
 __pycache__/
+
+# Temp / copy / scratch files
+*_temp.*
+*_tmp.*
+*_copy.*
+*_backup.*
+*_bak.*
+*.tmp
+*.bak
+*.orig
+* copy.*
+* copy [0-9]*.*
+*-copy.*
