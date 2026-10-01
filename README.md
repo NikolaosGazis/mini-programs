@@ -1,5 +1,5 @@
 # mini-programs
-A list of smaller scale Projects.
+A list of smaller scale programs.
 
 • Academy Analysis (Python): Evaluates football academy players. Generates a 25 man Greek U19 squad, scores every player against weights tuned to their position, then groups the squad by playing style with PCA and K-Means.
 
