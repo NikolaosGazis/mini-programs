@@ -14,11 +14,6 @@ def main():
     shortener(url)
 
 
-### Execute the Program ###
+### Execution ###
 if __name__ == "__main__":
     main()
-
-
-"""
-~ Notes ~
-"""

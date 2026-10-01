@@ -48,6 +48,7 @@ DICE_ART = {
     ),
 }
 
+
 DIE_HEIGHT = len(DICE_ART[1]) # Number of rows in ASCII art for each die.
 DIE_WIDTH = len(DICE_ART[1][0]) # Number of columns in ASCII art for each die.
 DIE_FACE_SEPARATOR = " " # Space between each die printed.
@@ -110,8 +111,3 @@ def main():
 ### Execution ###
 if __name__ == "__main__":
     main()
-
-
-"""
-~ Notes ~
-"""
