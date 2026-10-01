@@ -1,7 +1,6 @@
 ### Constants/Parameters ###
-ODD_DIGIT_SUM = 0
-EVEN_DIGIT_SUM = 0
-TOTAL = 0
+MIN_LENGTH = 13 # Card types (Visa, Mastercard, Amex) can have from 13 to 19 digits.
+MAX_LENGTH = 19
 
 
 ### Functions/Methods ###
@@ -9,50 +8,56 @@ def get_card_number():
     while True:
         number = input("[SYSTEM] Enter your Credit Card #: ")
         number = number.replace("-", "").replace(" ", "")
-        
-        if number.isnumeric() and 13 <= len(number) <= 19: # Card types (Visa, Mastercard, Amex) can have from 13 to 19 didgits.
+
+        # isascii() as well, since isdigit() also accepts things like superscripts.
+        if number.isascii() and number.isdigit() and MIN_LENGTH <= len(number) <= MAX_LENGTH:
             break
         else:
             print("[SYSTEM] You have not entered a valid input for a Credit Card number!")
-    
+
     number = number[::-1]
     return number
 
 
-def odd_sum(card_number, ODD_DIGIT_SUM): # Iterating from right to the left of the Odd digits in thecard number.
+def odd_sum(card_number): # Odd digits, counted from the right of the card number.
+    total = 0
     for i in card_number[0::2]:
-        ODD_DIGIT_SUM += int(i)
-    
-    return ODD_DIGIT_SUM
+        total += int(i)
+
+    return total
 
 
-def double_digits(card_number, EVEN_DIGIT_SUM): # Iterating from right to the left of the Even digits in the card number, doubling them and adding them.
+def double_digits(card_number): # Even digits from the right, doubled and then added.
+    total = 0
     for i in card_number[1::2]:
         i = int(i) * 2
+
         if i >= 10: # Split.
-            EVEN_DIGIT_SUM += (1 + (i % 10))
+            total += (1 + (i % 10))
         else:
-            EVEN_DIGIT_SUM += i
-    
-    return EVEN_DIGIT_SUM
+            total += i
+
+    return total
 
 
-def validation(TOTAL, ODD_DIGIT_SUM, EVEN_DIGIT_SUM):
-    TOTAL = ODD_DIGIT_SUM + EVEN_DIGIT_SUM
-    
-    if TOTAL % 10 == 0:
+def validation(odd_digit_sum, even_digit_sum):
+    total = odd_digit_sum + even_digit_sum
+
+    if total % 10 == 0:
         print("[SYSTEM] The Credit Card number you have entered is valid!")
     else:
         print("[ERROR] The Credit Card number you have entered is NOT valid, try again!")
+
+    return total % 10 == 0
 
 
 ### Core ###
 def main():
     card_number = get_card_number()
-    
-    ODD_DIGIT_SUM = odd_sum(card_number, ODD_DIGIT_SUM)
-    EVEN_DIGIT_SUM = double_digits(card_number, EVEN_DIGIT_SUM)
-    validation(TOTAL, ODD_DIGIT_SUM, EVEN_DIGIT_SUM)
+
+    odd_digit_sum = odd_sum(card_number)
+    even_digit_sum = double_digits(card_number)
+    validation(odd_digit_sum, even_digit_sum)
 
 
 ### Execute the Program ###
@@ -60,7 +65,7 @@ if __name__ == "__main__":
     main()
 
 
-""" 
+"""
 ~ Notes ~
 • To validate if a Credit Card number is valid, the following requirements must be met:
 • Add all odd-place digits from right to left.
