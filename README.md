@@ -15,5 +15,5 @@ A list of smaller scale programs.
 
 • Weather CMD (Python): Prints the current temperature and conditions for a city given as a command line argument. Requires `requests`, `python-dotenv` and a `key.env` holding a `WEATHER_API_KEY` from OpenWeatherMap.
 
-### License
+## License
 This repository is licensed under the [MIT License](https://github.com/NikolaosGazis/mini-programs?tab=MIT-1-ov-file).
