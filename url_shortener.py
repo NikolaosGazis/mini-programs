@@ -1,4 +1,6 @@
 ### Libraries/Packages ###
+import os
+import sys
 import pyshorteners
 
 
@@ -17,3 +19,10 @@ def main():
 ### Execution ###
 if __name__ == "__main__":
     main()
+
+
+"""
+~ Notes ~
+• Needs pyshorteners -> pip install pyshorteners
+• Calls the TinyURL API, so it needs a network connection.
+"""

@@ -73,7 +73,8 @@ int main(void) {
     return 0;
 }
 
-// Initialize Functions //
+
+// Functions/Methods //
 void init_board(char board[BOARD_SIZE][BOARD_SIZE], int size) {
     int i, j;
     for(i=0; i<size; i++) {
@@ -228,6 +229,7 @@ void player(char board[BOARD_SIZE][BOARD_SIZE], int size, int *row, int *col) {
     *col = fun_col - 1;
 }
 
+
 void computer(char board[BOARD_SIZE][BOARD_SIZE], int size, int *row, int *col) {
     int fun_row, fun_col;
 
@@ -240,6 +242,7 @@ void computer(char board[BOARD_SIZE][BOARD_SIZE], int size, int *row, int *col) 
     *row = fun_row;
     *col = fun_col;
 }
+
 
 int play_again() {
     char question;
@@ -254,3 +257,10 @@ int play_again() {
 
     return play;
 }
+
+
+/*
+~ Notes ~
+• Compile -> gcc -Wall -Wextra -std=c99 -o gomoku.exe gomoku.c
+• gomoku.exe is gitignored, so rebuild it after changing this file.
+*/

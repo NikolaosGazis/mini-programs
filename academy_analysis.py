@@ -1,5 +1,6 @@
 ### Libraries/Packages ###
 import os
+import sys
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -9,7 +10,7 @@ from sklearn.decomposition import PCA
 from sklearn.preprocessing import MinMaxScaler
 
 
-### Parameters/Fixed Variables ###
+### Constants ###
 
 ## Global ##
 RANDOM_SEED = 42

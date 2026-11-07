@@ -1,4 +1,9 @@
-### Constants/Parameters ###
+### Libraries/Packages ###
+import os
+import sys
+
+
+### Constants ###
 MIN_LENGTH = 13 # Card types (Visa, Mastercard, Amex) can have from 13 to 19 digits.
 MAX_LENGTH = 19
 
@@ -60,7 +65,7 @@ def main():
     validation(odd_digit_sum, even_digit_sum)
 
 
-### Execute the Program ###
+### Execution ###
 if __name__ == "__main__":
     main()
 
