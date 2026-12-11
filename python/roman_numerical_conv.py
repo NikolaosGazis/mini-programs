@@ -1,8 +1,3 @@
-### Libraries/Packages ###
-import os
-import sys
-
-
 ### Constants ###
 ## Roman numeral values as individual symbols ##
 ROMAN_VALUES = {
@@ -27,7 +22,7 @@ MIN_VALUE = 1
 MAX_VALUE = 3999 # Anything above this is not representable in Roman numerals.
 
 
-### Functions/Methods ###
+### Logic ###
 def get_operation(): # For the way of conversion.
     while True:
         try:

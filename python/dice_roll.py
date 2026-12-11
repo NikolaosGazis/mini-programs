@@ -1,6 +1,4 @@
-### Libraries/Packages ###
-import os
-import sys
+### Imports ###
 import random
 
 
@@ -57,7 +55,7 @@ DIE_WIDTH = len(DICE_ART[1][0]) # Number of columns in ASCII art for each die.
 DIE_FACE_SEPARATOR = " " # Space between each die printed.
 
 
-### Functions/Methods ###
+### Logic ###
 def get_dice_number(): # Ask user how many die/dice they want to roll.
     dice_input = input("[SYSTEM] How many dice do you want to roll? (1-6): ")
     while not dice_input.isdigit() or not (1 <= int(dice_input) <= 6):
@@ -68,7 +66,7 @@ def get_dice_number(): # Ask user how many die/dice they want to roll.
 
 def roll_dice(num_dice): # Roll the dice and store them.
     print(f"[SYSTEM] Rolling {num_dice} dice...")
-    dice = [] # List.
+    dice = []
 
     for _ in range(num_dice):
         roll = random.randint(1, 6)
@@ -81,12 +79,12 @@ def roll_dice(num_dice): # Roll the dice and store them.
 def display_dice(dice): # Draw the resulting dice in ASCII.
     dice_faces = []
 
-    for die in dice: # For the total of dice rolled.
+    for die in dice:
         dice_faces.append(DICE_ART[die])
 
     # Die face rows #
     dice_rows = []
-    for row_idx in range(DIE_HEIGHT): # Go through each row of the die face.
+    for row_idx in range(DIE_HEIGHT):
         row_components = []
         for die in dice_faces:
             row_components.append(die[row_idx])

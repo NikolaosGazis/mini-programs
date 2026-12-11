@@ -1,10 +1,8 @@
-### Libraries/Packages ###
-import os
-import sys
+### Imports ###
 import pyshorteners
 
 
-### Functions/Methods ###
+### Logic ###
 def shortener(url):
     s = pyshorteners.Shortener()
     print(s.tinyurl.short(url))

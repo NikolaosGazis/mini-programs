@@ -1,14 +1,9 @@
-### Libraries/Packages ###
-import os
-import sys
-
-
 ### Constants ###
 MIN_LENGTH = 13 # Card types (Visa, Mastercard, Amex) can have from 13 to 19 digits.
 MAX_LENGTH = 19
 
 
-### Functions/Methods ###
+### Logic ###
 def get_card_number():
     while True:
         number = input("[SYSTEM] Enter your Credit Card #: ")

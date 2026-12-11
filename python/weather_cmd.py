@@ -1,6 +1,5 @@
-### Libraries/Packages ###
+### Imports ###
 import os
-import sys
 import argparse
 import requests
 from dotenv import load_dotenv
@@ -8,7 +7,7 @@ from dotenv import load_dotenv
 load_dotenv("key.env") # Environment variable for the API key.
 
 
-### Functions/Methods ###
+### Logic ###
 def get_weather(city):
     KEY = os.getenv("WEATHER_API_KEY")
     URL = f"http://api.openweathermap.org/data/2.5/weather?q={city}&appid={KEY}&units=metric"
