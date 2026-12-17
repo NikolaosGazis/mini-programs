@@ -1,6 +1,19 @@
 # mini-programs
 A list of smaller scale programs.
 
+## Setup
+```bash
+# Create a virtual environment
+python -m venv venv
+
+# Activate it
+.\venv\Scripts\Activate.ps1   # Windows (PowerShell)
+source venv/bin/activate      # macOS / Linux
+
+# Install the requirements
+pip install -r requirements.txt
+```
+
 ## Python
 
 • [Academy Analysis](python/academy_analysis.py): Evaluates football academy players. Generates a 25 man Greek U19 squad, scores every player against weights tuned to their position, then groups the squad by playing style with PCA and K-Means. Requires `numpy`, `pandas`, `matplotlib`, `seaborn` and `scikit-learn`.
